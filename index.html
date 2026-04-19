@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#002b3c" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="description" content="Seeneen — منظومة متكاملة لمعالجة النفايات وتحويلها إلى طاقة خضراء ومنتجات صناعية ذات قيمة اقتصادية." />
+  <meta name="author" content="Seeneen · Green Energy" />
+  <meta property="og:title" content="Seeneen | Green Energy — منظومة معالجة النفايات المتكاملة" />
+  <meta property="og:description" content="من المخلفات... للاستدامة. تحويل التحديات البيئية إلى طاقة خضراء ومنتجات ذات قيمة اقتصادية عالية." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ar_SA" />
+
+  <title>Seeneen | Green Energy — منظومة معالجة النفايات</title>
+
+  <!-- Preconnect for speed -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <!-- IBM Plex Sans Arabic (brand font) -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Inline SVG favicon (Seeneen ring mark) -->
+  <link
+    rel="icon"
+    href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%237BBF5E'/><stop offset='.5' stop-color='%23009f45'/><stop offset='1' stop-color='%23208EB3'/></linearGradient></defs><rect rx='14' width='64' height='64' fill='%23002b3c'/><circle cx='32' cy='32' r='22' fill='none' stroke='url(%23g)' stroke-width='5'/><path d='M18 32a14 14 0 0 1 14-14' fill='none' stroke='%237BBF5E' stroke-width='3' stroke-linecap='round'/></svg>"
+  />
+
+  <!-- Critical inline CSS — paints first screen before external CSS loads -->
+  <style>
+    :root{
+      --blue-deep:#002b3c;--blue:#033a50;--blue-2:#054a63;--blue-light:#208EB3;
+      --green:#009f45;--green-light:#7BBF5E;--orange:#FA7F2D;--yellow:#FEC824;
+      --ink:#061a22;--bg:#001820;--surface:rgba(255,255,255,.04);--surface-2:rgba(255,255,255,.07);
+      --border:rgba(255,255,255,.08);--border-2:rgba(255,255,255,.14);
+      --text:#eef4f6;--text-dim:#b6c6ce;--text-mute:#7e949e;
+      --ease:cubic-bezier(.2,.8,.2,1);--r:14px;--r-lg:22px;--nav-h:64px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+    body{
+      font-family:'IBM Plex Sans Arabic',system-ui,-apple-system,Segoe UI,Arial,sans-serif;
+      background:var(--bg);color:var(--text);
+      font-size:16px;line-height:1.65;font-weight:400;
+      -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+      overflow-x:hidden;
+    }
+    /* Ambient gradient */
+    body::before{
+      content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+      background:
+        radial-gradient(1000px 600px at 90% -10%,rgba(0,159,69,.18),transparent 60%),
+        radial-gradient(900px 500px at 0% 100%,rgba(32,142,179,.14),transparent 60%),
+        linear-gradient(180deg,#001018 0%,#001820 40%,#002b3c 100%);
+    }
+    body::after{
+      content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.22;
+      background-image:
+        linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+      background-size:56px 56px;
+      mask-image:radial-gradient(circle at 50% 30%,#000 40%,transparent 75%);
+    }
+    /* NAV (critical) */
+    .nav{position:fixed;top:10px;inset-inline:10px;z-index:50;border-radius:18px;
+      background:rgba(3,58,80,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+      border:1px solid var(--border);box-shadow:0 8px 30px rgba(0,0,0,.35)}
+    .nav-inner{display:flex;align-items:center;gap:16px;padding:10px 16px;max-width:1280px;margin:0 auto}
+    .brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:700;letter-spacing:.5px}
+    .brand-mark{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:transparent}
+    .brand-mark svg{width:34px;height:34px;display:block}
+    .brand-text{font-weight:700;font-size:1.05rem;display:flex;flex-direction:column;line-height:1.05}
+    .brand-text em{font-style:normal;font-size:.62rem;font-weight:500;color:var(--green-light);letter-spacing:.5px}
+    .nav-links{display:flex;gap:4px;flex:1;justify-content:center;flex-wrap:wrap}
+    .nav-links a{color:var(--text-dim);text-decoration:none;padding:8px 12px;border-radius:10px;font-size:.9rem;transition:all .25s var(--ease);white-space:nowrap}
+    .nav-links a:hover{background:var(--surface);color:var(--text)}
+    .nav-links a.active{background:linear-gradient(135deg,rgba(0,159,69,.28),rgba(32,142,179,.28));color:#fff;box-shadow:inset 0 0 0 1px rgba(0,159,69,.35)}
+    .nav-cta{display:inline-flex;align-items:center;gap:6px;background:var(--green);color:#fff;border:none;padding:9px 14px;border-radius:10px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;transition:all .25s var(--ease)}
+    .nav-cta:hover{filter:brightness(1.1);transform:translateY(-1px)}
+    .menu-btn{display:none;background:transparent;border:1px solid var(--border);color:var(--text);width:40px;height:40px;border-radius:10px;cursor:pointer}
+    .menu-btn svg{width:20px;height:20px;fill:currentColor}
+    /* Progress bar */
+    .progress-bar{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;pointer-events:none}
+    .progress-bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--blue-light));transition:width .1s linear}
+
+    @media (max-width: 1180px){
+      .menu-btn{display:inline-grid;place-items:center}
+      .nav-links{position:absolute;top:calc(100% + 8px);inset-inline:0;flex-direction:column;background:rgba(3,58,80,.96);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:16px;padding:0 10px;max-height:0;overflow:hidden;transition:max-height .4s var(--ease);gap:2px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+      .nav-links a{padding:11px 14px;font-size:.95rem}
+      .nav-links.open{max-height:min(70vh,640px);padding:10px;overflow-y:auto}
+    }
+    @media (min-width: 1181px){
+      .nav-links a{font-size:.82rem;padding:7px 9px}
+    }
+    @media (max-width: 560px){
+      .nav{top:8px;inset-inline:8px;border-radius:14px}
+      .brand-mark{width:28px;height:28px}
+      .brand-mark svg{width:28px;height:28px}
+    }
+  </style>
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Progress -->
+  <div class="progress-bar" aria-hidden="true"><i id="pb"></i></div>
+
+  <!-- Navigation -->
+  <nav class="nav" aria-label="Primary">
+    <div class="nav-inner">
+      <a href="#hero" class="brand" aria-label="Seeneen — Green Energy">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64">
+            <defs>
+              <linearGradient id="sRing" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#7BBF5E"/>
+                <stop offset=".55" stop-color="#009f45"/>
+                <stop offset="1" stop-color="#208EB3"/>
+              </linearGradient>
+            </defs>
+            <circle cx="32" cy="32" r="26" fill="none" stroke="url(#sRing)" stroke-width="6"/>
+            <path d="M20 32a12 12 0 0 1 12-12" fill="none" stroke="#7BBF5E" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="32" cy="32" r="4" fill="#009f45"/>
+          </svg>
+        </span>
+        <span class="brand-text">Seeneen<em>Green Energy.</em></span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#hero" class="active" data-target="hero">الرئيسية</a>
+        <a href="#medical" data-target="medical">طبية</a>
+        <a href="#tires" data-target="tires">إطارات</a>
+        <a href="#oils" data-target="oils">زيوت عطرية</a>
+        <a href="#agri" data-target="agri">النخيل</a>
+        <a href="#slaughter" data-target="slaughter">المسالخ</a>
+        <a href="#ewaste" data-target="ewaste">إلكترونيات</a>
+        <a href="#specialized" data-target="specialized">تطبيقات حرارية</a>
+        <a href="#wood" data-target="wood">خشب</a>
+        <a href="#plastic" data-target="plastic">بلاستيك</a>
+        <a href="#olive" data-target="olive">تفل الزيتون</a>
+        <a href="#construction" data-target="construction">إنشائية</a>
+        <a href="#leather" data-target="leather">جلود</a>
+        <a href="#food" data-target="food">غذائية</a>
+      </div>
+      <a href="#contact" class="nav-cta">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.76.46 3.41 1.26 4.84L2 22l5.3-1.39A9.9 9.9 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2Zm5.2 14.22c-.22.61-1.28 1.17-1.77 1.22-.45.05-1 .07-1.62-.1a11.5 11.5 0 0 1-1.6-.6 11.7 11.7 0 0 1-4.52-4 5.1 5.1 0 0 1-1.08-2.75c0-1.32 1.04-1.97 1.4-2.24.2-.14.43-.18.58-.18h.5c.17 0 .4 0 .62.47.22.48.76 1.66.83 1.78.07.12.12.27.02.44-.1.17-.15.27-.3.42-.15.15-.3.33-.44.44-.15.12-.3.25-.13.5.17.24.77 1.27 1.65 2.05 1.14 1 2.1 1.32 2.37 1.47.27.15.43.12.58-.07.15-.2.67-.78.85-1.05.17-.27.35-.22.58-.13.22.1 1.43.68 1.68.8.25.12.42.17.48.27.07.1.07.6-.15 1.22Z"/></svg>
+        <span>تواصل</span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="القائمة" aria-expanded="false" aria-controls="navLinks">
+        <svg viewBox="0 0 24 24"><path d="M3 6h18v2H3zM3 11h18v2H3zM3 16h18v2H3z"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <main id="main">
+
+    <!-- HERO -->
+    <section id="hero" class="section hero">
+      <div class="hero-bg" aria-hidden="true">
+        <svg class="ring ring-1" viewBox="0 0 600 600"><defs><linearGradient id="rg1" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#009f45" stop-opacity=".8"/><stop offset="1" stop-color="#208EB3" stop-opacity=".2"/></linearGradient></defs><circle cx="300" cy="300" r="260" fill="none" stroke="url(#rg1)" stroke-width="2" stroke-dasharray="4 14"/><circle cx="300" cy="300" r="200" fill="none" stroke="url(#rg1)" stroke-width="1"/></svg>
+        <svg class="ring ring-2" viewBox="0 0 400 400"><circle cx="200" cy="200" r="180" fill="none" stroke="#7BBF5E" stroke-opacity=".35" stroke-width="1" stroke-dasharray="2 10"/></svg>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="eyebrow">
+            <span class="dot"></span>
+            <span>Seeneen · Green Energy · 2026</span>
+          </div>
+          <h1 class="title">
+            <span class="grad-txt">منظومة متكاملة</span>
+            <br/>لمعالجة النفايات
+          </h1>
+          <p class="tagline">من المخلفات... إلى الاستدامة.</p>
+          <p class="lead">
+            تحويل التحديات البيئية إلى منتجات ذات قيمة اقتصادية عالية
+            بتقنيات خاصة متقدمة، بما يتوافق مع مستهدفات رؤية المملكة 2030.
+          </p>
+          <div class="cta-row">
+            <a href="#medical" class="btn btn-primary">استعراض الوحدات</a>
+            <a href="#contact" class="btn btn-ghost">تواصل معنا</a>
+          </div>
+
+          <div class="kpis">
+            <div class="kpi"><b data-count="7">0</b><span>وحدات متخصصة</span></div>
+            <div class="kpi"><b data-count="150">0</b><span>طن/شهر — الإطارات</span></div>
+            <div class="kpi"><b data-count="0">0</b><span>% انبعاثات — نظام مغلق</span></div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="orbit">
+            <div class="orbit-core">
+              <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="18" fill="none" stroke="#009f45" stroke-width="3"/><circle cx="32" cy="32" r="6" fill="#009f45"/></svg>
+              <span>الاقتصاد الدائري</span>
+            </div>
+            <div class="orbit-ring"></div>
+            <span class="orbit-node n1" title="طبية">🏥</span>
+            <span class="orbit-node n2" title="إطارات">🛞</span>
+            <span class="orbit-node n3" title="زيوت">🌿</span>
+            <span class="orbit-node n4" title="نخيل">🌴</span>
+            <span class="orbit-node n5" title="مسالخ">🥩</span>
+            <span class="orbit-node n6" title="إلكترونيات">💻</span>
+          </div>
+        </div>
+      </div>
+
+      <a href="#medical" class="scroll-cue" aria-hidden="true">
+        <span>تصفح للأسفل</span>
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 16l-6-6h12z"/></svg>
+      </a>
+    </section>
+
+    <!-- MEDICAL -->
+    <section id="medical" class="section accent-bluelight">
+      <div class="container">
+        <header class="s-head reveal">
+          <span class="s-badge">سعة 50 لتر · معالجة داخلية</span>
+          <h2><i class="s-ico">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Zm-7 14h-2v-3H7v-2h3V9h2v3h3v2h-3v3Z"/></svg>
+          </i>وحدة النفايات الطبية والصحية</h2>
+        </header>
+
+        <div class="io-grid reveal">
+          <article class="card">
+            <h3 class="io-title"><span class="io-arr in"></span>المدخلات</h3>
+            <ul class="tick-list">
+              <li>مخلفات المستشفيات</li>
+              <li>الإبر والأدوات المعدنية</li>
+              <li>مخلفات العزل الطبي</li>
+              <li>الفوط وحفاضات الأطفال</li>
+            </ul>
+            <div class="note"><b>أبعاد الجهاز:</b> 60 × 100 × 100 سم</div>
+          </article>
+
+          <article class="card proc">
+            <div class="spinner"><span></span><span></span><span></span></div>
+            <b>تعقيم وحرارة</b>
+            <p class="muted small"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-2px;color:var(--yellow)"><path d="M13 2 3 14h7v8l10-12h-7V2Z"/></svg> استهلاك طاقة منخفض جداً</p>
+          </article>
+
+          <article class="card">
+            <h3 class="io-title"><span class="io-arr out"></span>المخرجات</h3>
+            <div class="bars">
+              <div class="bar"><span class="l">كربون / فحم صناعي</span><i class="t" data-w="45" style="--c:#5a6b74"></i><span class="v">45%</span></div>
+              <div class="bar"><span class="l">زيت صناعي</span><i class="t" data-w="25" style="--c:var(--blue-light)"></i><span class="v">25%</span></div>
+              <div class="bar"><span class="l">غاز صناعي</span><i class="t" data-w="20" style="--c:#7e949e"></i><span class="v">20%</span></div>
+              <div class="bar"><span class="l">معادن معقمة</span><i class="t" data-w="10" style="--c:#b6c6ce"></i><span class="v">10%</span></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="cycle reveal">
+          <div class="cy"><span class="d" style="color:var(--blue-light)">●</span><b>12 ساعة</b><em>تشغيل</em></div>
+          <div class="cy"><span class="d" style="color:var(--blue-light)">●</span><b>6 ساعات</b><em>تبريد</em></div>
+          <div class="cy"><span class="d" style="color:var(--orange)">●</span><b>3 ساعات</b><em>تفريغ</em></div>
+          <div class="cy"><span class="d" style="color:var(--green-light)">●</span><b>3 ساعات</b><em>تعبئة</em></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIRES -->
+    <section id="tires" class="section accent-orange">
+      <div class="container">
+        <header class="s-head reveal">
+          <span class="s-badge">سعة 150 طن/شهرياً · دورة 5 طن</span>
+          <h2><i class="s-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm0 4a6 6 0 1 1-6 6 6 6 0 0 1 6-6Zm0 2a4 4 0 1 0 4 4 4 4 0 0 0-4-4Z"/></svg></i>وحدة معالجة الإطارات والمطاط</h2>
+        </header>
+
+        <div class="io-grid reveal">
+          <article class="card">
+            <h3 class="io-title"><span class="io-arr in"></span>المدخلات</h3>
+            <ul class="tick-list">
+              <li>إطارات السيارات والشاحنات</li>
+              <li>إطارات الدراجات</li>
+              <li>الأحزمة والسيور المطاطية</li>
+              <li>المطاط الصناعي التالف</li>
+            </ul>
+          </article>
+          <article class="card proc">
+            <div class="flame">🔥</div>
+            <b>تحلل حراري</b>
+            <p class="muted small">نظام مغلق — بدون انبعاثات</p>
+          </article>
+          <article class="card">
+            <h3 class="io-title"><span class="io-arr out"></span>المخرجات (شهرياً)</h3>
+            <div class="bars">
+              <div class="bar"><span class="l">زيت صناعي (60 طن)</span><i class="t" data-w="40" style="--c:var(--orange)"></i><span class="v">40%</span></div>
+              <div class="bar"><span class="l">كربون أسود (52.5 طن)</span><i class="t" data-w="35" style="--c:#111;border:1px solid rgba(255,255,255,.25)"></i><span class="v">35%</span></div>
+              <div class="bar"><span class="l">أسلاك فولاذية (22.5 طن)</span><i class="t" data-w="15" style="--c:#b0bec5"></i><span class="v">15%</span></div>
+              <div class="bar"><span class="l">غاز صناعي (15 طن)</span><i class="t" data-w="10" style="--c:#cfd8dc"></i><span class="v">10%</span></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="finance reveal">
+          <h3 class="fin-title">الجدوى الاقتصادية والمالية</h3>
+          <div class="fin-grid">
+            <div class="fin-card acc-green">
+              <span>الإيرادات الشهرية</span>
+              <strong>273,750 <em>ريال</em></strong>
+              <ul class="mini">
+                <li>الكربون: 131,250</li>
+                <li>المعادن: 112,500</li>
+                <li>الزيت: 30,000</li>
+              </ul>
+            </div>
+            <div class="fin-card acc-blue">
+              <span>صافي الربح الشهري</span>
+              <strong>203,750 <em>ريال</em></strong>
+              <p class="muted small">التكاليف التشغيلية: ~70,000 ريال</p>
+            </div>
+            <div class="fin-card acc-yellow">
+              <span>فترة الاسترداد</span>
+              <strong>2 – 3 <em>أشهر</em></strong>
+              <p class="muted small">رأس المال التقديري: ~482,500 ريال</p>
+            </div>
+          </div>
+          <div class="adv">
+            <div>✓ تصنيع محلي بالكامل (سرعة تنفيذ)</div>
+            <div>✓ سوق جاهز للمخرجات (أسمنت، بلاستيك)</div>
+            <div>✓ بدون انبعاثات (نظام مغلق بالكامل)</div>
+            <div>✓ لا منافس في السوق المحلي</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OILS -->
+    <section id="oils" class="section accent-yellow">
+      <div class="container">
+        <header class="s-head reveal">
+          <span class="s-badge">صناعة إنتاجية · قيمة عالية</span>
+          <h2><i class="s-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 8A5 5 0 0 0 7 8c0 2 1 3 2 4v5a3 3 0 0 0 6 0v-5c1-1 2-2 2-4Z"/></svg></i>وحدة إنتاج الزيوت العطرية</h2>
+        </header>
+        <div class="io-grid reveal">
+          <article class="card">
+            <h3 class="io-title"><span class="io-arr in"></span>المدخلات</h3>
+            <ul class="tick-list">
+              <li>نباتات عطرية طازجة/مجففة</li>
+              <li>نباتات غنية بالزيوت الطيارة</li>
+              <li>محاصيل مخصصة للإنتاج</li>
+            </ul>
+          </article>
+          <article class="card proc">
+            <div class="flask">⚗️</div>
+            <b>استخلاص وتكثيف</b>
+          </article>
+          <article class="card">
+            <h3 class="io-title"><span class="io-arr out"></span>المخرجات</h3>
+            <div class="bars">
+              <div class="bar"><span class="l">زيوت عطرية نقية</span><i class="t" data-w="20" style="--c:var(--yellow);box-shadow:0 0 12px rgba(254,200,36,.5)"></i><span class="v">منتج فاخر</span></div>
+              <div class="bar"><span class="l">مياه نباتية (Hydrosol)</span><i class="t" data-w="50" style="--c:var(--green-light)"></i><span class="v">قيمة صناعية</span></div>
+              <div class="bar"><span class="l">بقايا عضوية</span><i class="t" data-w="30" style="--c:#558b2f"></i><span class="v">سماد</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- AGRI -->
+    <section id="agri" class="section accent-greenlight">
+      <div class="container">
+        <header class="s-head reveal">
+          <span class="s-badge">إنتاج كربون نشط</span>
+          <h2><i class="s-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c-4 4-4 10 0 14 4-4 4-10 0-14ZM6 20c6 0 12-6 12-6-6 0-12 6-12 6Z"/></svg></i>وحدة نوى البلح والمخلفات الزراعية</h2>
+        </header>
+        <div class="io-grid reveal">
+          <article class="card">
+            <h3 class="io-title"><span class="io-arr in"></span>المدخلات</h3>
+            <ul class="tick-list">
+              <li>نوى التمر والبلح</li>
+              <li>مخلفات النخيل</li>
+              <li>مخلفات زراعية صلبة</li>
+            </ul>
+          </article>
+          <article class="card proc">
+            <div class="flame" style="color:var(--orange)">🔥</div>
+            <b>كربنة وتنشيط</b>
+          </article>
+          <article class="card">
+            <h3 class="io-title"><span class="io-arr out"></span>المخرجات</h3>
+            <div class="bars">
+              <div class="bar"><span class="l">كربون نشط</span><i class="t" data-w="50" style="--c:var(--green)"></i><span class="v">عالي الجودة</span></div>
+              <div class="bar"><span class="l">فحم صناعي</span><i class="t" data-w="30" style="--c:#5d4037"></i><span class="v">30%</span></div>
+              <div class="bar"><span class="l">غاز صناعي</span><i class="t" data-w="20" style="--c:#a1887f"></i><span class="v">20%</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLAUGHTER -->
+    <section id="slaughter" class="section accent-orange">
+      <div class="container">
+        <header class="s-head reveal">
+          <span class="s-badge">فرصة استثمارية رسمية</span>
+          <h2><i class="s-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 4 3-1-2 4 3 2-4 1 1 4-4-2-3 3-1-4-5-1 4-3-2-4 3 1 3-4Z"/></svg></i>وحدة مخلفات المسالخ</h2>
+        </header>
+        <div class="io-grid reveal">
+          <article class="card">
+            <h3 class="io-title"><span class="io-arr in"></span>المدخلات</h3>
+            <ul class="tick-list">
+              <li>مخلفات الذبح</li>
+              <li>الدهون والشحوم</li>
+              <li>العظام وبقايا الحيوانات</li>
+            </ul>
+          </article>
+          <article class="card proc">
+            <div class="flask">♻️</div>
+            <b>معالجة عضوية</b>
+          </article>
+          <article class="card">
+            <h3 class="io-title"><span class="io-arr out"></span>المخرجات</h3>
+            <div class="bars">
+              <div class="bar"><span class="l">دهون صناعية</span><i class="t" data-w="35" style="--c:var(--orange)"></i><span class="v">35%</span></div>
+              <div class="bar"><span class="l">كربون</span><i class="t" data-w="25" style="--c:#444"></i><span class="v">25%</span></div>
+              <div class="bar"><span class="l">زيت صناعي</span><i class="t" data-w="25" style="--c:#ffcdd2"></i><span class="v">25%</span></div>
+              <div class="bar"><span class="l">غاز وقود</span><i class="t" data-w="15" style="--c:#ef5350"></i><span class="v">15%</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- E-WASTE -->
+    <section id="ewaste" class="section accent-blue">
+      <div class="container">
+        <header class="s-head reveal">
+          <span class="s-badge">استخلاص معادن نفيسة</span>
+          <h2><i class="s-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm2 4v8h8V8H8Z"/></svg></i>وحدة المخلفات الإلكترونية</h2>
+        </header>
+        <div class="io-grid reveal">
+          <article class="card">
+            <h3 class="io-title"><span class="io-arr in"></span>المدخلات</h3>
+            <ul class="tick-list">
+              <li>بوردات الحواسيب</li>
+              <li>الخوادم (Servers) التالفة</li>
+              <li>الأجهزة الإلكترونية</li>
+            </ul>
+          </article>
+          <article class="card proc">
+            <div class="flame" style="color:var(--blue-light)">⚡</div>
+            <b>فصل دقيق</b>
+          </article>
+          <article class="card">
+            <h3 class="io-title"><span class="io-arr out"></span>المخرجات</h3>
+            <div class="bars">
+              <div class="bar"><span class="l">نحاس نقي (99.9%)</span><i class="t" data-w="60" style="--c:#b87333;box-shadow:0 0 14px rgba(184,115,51,.6)"></i><span class="v">عائد مرتفع</span></div>
+              <div class="bar"><span class="l">معادن أخرى</span><i class="t" data-w="20" style="--c:#90caf9"></i><span class="v">20%</span></div>
+              <div class="bar"><span class="l">زيوت وغاز</span><i class="t" data-w="20" style="--c:var(--blue-light)"></i><span class="v">20%</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPECIALIZED — INTRO -->
+    <section id="specialized" class="section">
+      <div class="container">
+        <header class="s-head reveal">
+          <span class="s-badge">تطبيقات بيئية متقدمة · معالجة حرارية</span>
+          <h2><i class="s-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 2 7l10 5 10-5Zm0 9L2 16l10 5 10-5ZM2 12l10 5 10-5"/></svg></i>منظومة ست وحدات إضافية بالمعالجة الحرارية</h2>
+        </header>
+        <p class="lead" style="text-align:center;max-width:72ch;margin:0 auto">
+          تعتمد الوحدات الست التالية على <b style="color:var(--green-light)">تقنية المعالجة الحرارية (Pyrolysis)</b>
+          لتحويل المخلفات الصلبة إلى طاقة خضراء ومنتجات صناعية ذات قيمة عالية، في نظام مغلق خالٍ من الانبعاثات.
+        </p>
+      </div>
+    </section>
+
+    <!-- WOOD -->
+    <section id="wood" class="section accent-orange">
+      <div class="container">
+        <header class="s-head reveal">
+          <span class="s-badge">مخلفات خشبية · إنتاج 5 مخرجات</span>
+          <h2><i class="s-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 4 6v6c0 5 3.5 9.7 8 11 4.5-1.3 8-6 8-11V6l-8-4Zm0 4 4 2v4c0 3.4-2.1 6.6-4 7.5-1.9-.9-4-4.1-4-7.5V8l4-2Z"/></svg></i>وحدة مخلفات الخشب</h2>
+        </header>
+        <div class="io-grid reveal">
+          <article class="card">
+            <h3 class="io-title"><span class="io-arr in"></span>المدخلات</h3>
+            <ul class="tick-list">
+              <li>نشارة الخشب وبقايا المناشير</li>
+              <li>الأثاث التالف والصناديق الخشبية</li>
+              <li>مخلفات البناء الخشبية</li>
+              <li>الأخشاب غير القابلة للتدوير</li>
+            </ul>
+          </article>
+          <article class="card proc">
+            <div class="flame">🔥</div>
+            <b>معالجة حرارية</b>
+            <p class="muted small">نظام مغلق · بدون انبعاثات</p>
+          </article>
+          <article class="card">
+            <h3 class="io-title"><span class="io-arr out"></span>المخرجات</h3>
+            <div class="bars">
+              <div class="bar"><span class="l">فحم غذائي</span><i class="t" data-w="30" style="--c:#3e2723"></i><span class="v">30%</span></div>
+              <div class="bar"><span class="l">كربون</span><i class="t" data-w="25" style="--c:#222"></i><span class="v">25%</span></div>
+              <div class="bar"><span class="l">غاز صناعي</span><i class="t" data-w="20" style="--c:var(--orange)"></i><span class="v">20%</span></div>
+              <div class="bar"><span class="l">ماء مقطر (خل خشبي)</span><i class="t" data-w="15" style="--c:var(--blue-light)"></i><span class="v">15%</span></div>
+              <div class="bar"><span class="l">زيت</span><i class="t" data-w="10" style="--c:#e65100"></i><span class="v">10%</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLASTIC -->
+    <section id="plastic" class="section accent-bluelight">
+      <div class="container">
+        <header class="s-head reveal">
+          <span class="s-badge">جميع أنواع البلاستيك · تحويل للوقود</span>
+          <h2><i class="s-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 2h8l2 4-2 16H8L6 6l2-4Zm1 2-1 2 1 14h6l1-14-1-2H9Z"/></svg></i>وحدة مخلفات البلاستيك</h2>
+        </header>
+        <div class="io-grid reveal">
+          <article class="card">
+            <h3 class="io-title"><span class="io-arr in"></span>المدخلات</h3>
+            <ul class="tick-list">
+              <li>جميع أنواع البلاستيك (PET, PE, PP, PS)</li>
+              <li>الأغطية البلاستيكية التالفة</li>
+              <li>العبوات والأكياس البلاستيكية</li>
+              <li>المنتجات البوليمرية</li>
+            </ul>
+          </article>
+          <article class="card proc">
+            <div class="flame">🔥</div>
+            <b>معالجة حرارية</b>
+            <p class="muted small">تحلل حراري في غياب الأكسجين</p>
+          </article>
+          <article class="card">
+            <h3 class="io-title"><span class="io-arr out"></span>المخرجات</h3>
+            <div class="bars">
+              <div class="bar"><span class="l">كربون</span><i class="t" data-w="50" style="--c:#111;border:1px solid rgba(255,255,255,.2)"></i><span class="v">50%</span></div>
+              <div class="bar"><span class="l">فحم صناعي</span><i class="t" data-w="25" style="--c:#424242"></i><span class="v">25%</span></div>
+              <div class="bar"><span class="l">غاز صناعي</span><i class="t" data-w="25" style="--c:var(--blue-light)"></i><span class="v">25%</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- OLIVE POMACE -->
+    <section id="olive" class="section accent-greenlight">
+      <div class="container">
+        <header class="s-head reveal">
+          <span class="s-badge">تفل الزيتون · غاز عالي الكثافة</span>
+          <h2><i class="s-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c-3 3-5 7-5 11a5 5 0 0 0 10 0c0-4-2-8-5-11Zm0 6c2 2 3 4 3 5a3 3 0 0 1-6 0c0-1 1-3 3-5Z"/></svg></i>وحدة تفل الزيتون</h2>
+        </header>
+        <div class="io-grid reveal">
+          <article class="card">
+            <h3 class="io-title"><span class="io-arr in"></span>المدخلات</h3>
+            <ul class="tick-list">
+              <li>تفل الزيتون الرطب والجاف</li>
+              <li>بقايا معاصر الزيتون</li>
+              <li>أوراق وسيقان الزيتون</li>
+              <li>بذور الزيتون</li>
+            </ul>
+          </article>
+          <article class="card proc">
+            <div class="flame">🔥</div>
+            <b>معالجة حرارية</b>
+            <p class="muted small">تحلل حيوي عالي الكفاءة</p>
+          </article>
+          <article class="card">
+            <h3 class="io-title"><span class="io-arr out"></span>المخرجات</h3>
+            <div class="bars">
+              <div class="bar"><span class="l">غاز بكثافة عالية</span><i class="t" data-w="50" style="--c:var(--yellow);box-shadow:0 0 12px rgba(254,200,36,.5)"></i><span class="v">50%</span></div>
+              <div class="bar"><span class="l">كربون</span><i class="t" data-w="30" style="--c:#212121"></i><span class="v">30%</span></div>
+              <div class="bar"><span class="l">زيت صناعي</span><i class="t" data-w="20" style="--c:#33691e"></i><span class="v">20%</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONSTRUCTION -->
+    <section id="construction" class="section accent-orange">
+      <div class="container">
+        <header class="s-head reveal">
+          <span class="s-badge">مخلفات المواقع الإنشائية</span>
+          <h2><i class="s-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 21V9l9-6 9 6v12H3Zm4-2h10V10.2l-5-3.3-5 3.3V19Zm3-2h4v-5h-4v5Z"/></svg></i>وحدة المخلفات الإنشائية</h2>
+        </header>
+        <div class="io-grid reveal">
+          <article class="card">
+            <h3 class="io-title"><span class="io-arr in"></span>المدخلات</h3>
+            <ul class="tick-list">
+              <li>أنابيب ومواسير بلاستيك</li>
+              <li>خيام تالفة ومواد بوليمرية</li>
+              <li>عوازل حرارية ومائية</li>
+              <li>بقايا مواد البناء البلاستيكية</li>
+            </ul>
+          </article>
+          <article class="card proc">
+            <div class="flame">🔥</div>
+            <b>معالجة حرارية</b>
+            <p class="muted small">تحويل إلى وقود صناعي</p>
+          </article>
+          <article class="card">
+            <h3 class="io-title"><span class="io-arr out"></span>المخرجات</h3>
+            <div class="bars">
+              <div class="bar"><span class="l">كربون</span><i class="t" data-w="60" style="--c:#d84315"></i><span class="v">60%</span></div>
+              <div class="bar"><span class="l">وقود غاز</span><i class="t" data-w="40" style="--c:#5d4037"></i><span class="v">40%</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEATHER -->
+    <section id="leather" class="section accent-yellow">
+      <div class="container">
+        <header class="s-head reveal">
+          <span class="s-badge">جلود المدابغ · فحم كربوني نقي</span>
+          <h2><i class="s-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h12l2 4-4 2v10H8V9L4 7l2-4Zm2 2-1 2 3 2h4l3-2-1-2H8Z"/></svg></i>وحدة مخلفات الجلود</h2>
+        </header>
+        <div class="io-grid reveal">
+          <article class="card">
+            <h3 class="io-title"><span class="io-arr in"></span>المدخلات</h3>
+            <ul class="tick-list">
+              <li>جلود المدابغ غير القابلة للتدوير</li>
+              <li>بقايا مصانع الأحذية والحقائب</li>
+              <li>المخلفات الجلدية الصناعية</li>
+              <li>الجلود المعالجة كيميائياً</li>
+            </ul>
+          </article>
+          <article class="card proc">
+            <div class="flame">🔥</div>
+            <b>معالجة حرارية</b>
+            <p class="muted small">استخلاص فحم كربوني عالي الجودة</p>
+          </article>
+          <article class="card">
+            <h3 class="io-title"><span class="io-arr out"></span>المخرجات</h3>
+            <div class="bars">
+              <div class="bar"><span class="l">فحم كربوني (نقاوة عالية)</span><i class="t" data-w="100" style="--c:#3e2723;box-shadow:0 0 12px rgba(62,39,35,.5)"></i><span class="v">منتج فاخر</span></div>
+            </div>
+            <p class="muted small" style="margin-top:12px">يُستخدم كمادة خام في صناعات الترشيح، المنظفات، والكيماويات المتقدمة.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPIRED FOOD -->
+    <section id="food" class="section accent-greenlight">
+      <div class="container">
+        <header class="s-head reveal">
+          <span class="s-badge">مواد غذائية منتهية الصلاحية</span>
+          <h2><i class="s-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10 10 10 0 0 0-10-10Zm0 4a6 6 0 0 1 6 6H6a6 6 0 0 1 6-6Zm-5 8h10v2H7v-2Z"/></svg></i>وحدة المواد الغذائية المنتهية</h2>
+        </header>
+        <div class="io-grid reveal">
+          <article class="card">
+            <h3 class="io-title"><span class="io-arr in"></span>المدخلات</h3>
+            <ul class="tick-list">
+              <li>جميع أنواع الأغذية المنتهية</li>
+              <li>بقايا الأسماك والمأكولات البحرية</li>
+              <li>الخضار والفواكه الفاسدة</li>
+              <li>منتجات الألبان والدهون المنتهية</li>
+            </ul>
+          </article>
+          <article class="card proc">
+            <div class="flame">🔥</div>
+            <b>معالجة حرارية</b>
+            <p class="muted small">تحويل إلى أسمدة ودهون صناعية</p>
+          </article>
+          <article class="card">
+            <h3 class="io-title"><span class="io-arr out"></span>المخرجات</h3>
+            <div class="bars">
+              <div class="bar"><span class="l">أسمدة عضوية</span><i class="t" data-w="65" style="--c:#1b5e20"></i><span class="v">65%</span></div>
+              <div class="bar"><span class="l">دهون (صابون صناعي)</span><i class="t" data-w="35" style="--c:#f57f17"></i><span class="v">35%</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONCLUSION -->
+    <section id="conclusion" class="section">
+      <div class="container narrow center">
+        <div class="reveal">
+          <h2 class="conclusion-title">الخلاصة والقيمة المضافة</h2>
+          <p class="lead">
+            منظومة مرنة وقابلة للتوسع، تجمع بين حلول التخلص الآمن من أخطر أنواع النفايات ووحدات إنتاج صناعي عالية القيمة،
+            بما يتوافق تماماً مع رؤية المملكة 2030.
+          </p>
+          <div class="pillars">
+            <div class="pillar">
+              <div class="p-ico" style="background:rgba(0,159,69,.15);color:var(--green)">✓</div>
+              <h3>بيئة آمنة</h3>
+              <p>بدون حرق مباشر أو انبعاثات سامة</p>
+            </div>
+            <div class="pillar">
+              <div class="p-ico" style="background:rgba(254,200,36,.15);color:var(--yellow)">$</div>
+              <h3>عائد استثماري</h3>
+              <p>منتجات صناعية مطلوبة في السوق المحلي</p>
+            </div>
+            <div class="pillar">
+              <div class="p-ico" style="background:rgba(32,142,179,.15);color:var(--blue-light)">⤢</div>
+              <h3>مرونة التوسع</h3>
+              <p>تصميم معياري قابل للزيادة حسب الحاجة</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section accent-green">
+      <div class="container narrow center">
+        <div class="reveal contact-box">
+          <div class="brand big" aria-hidden="true" style="gap:14px">
+            <span class="brand-mark" style="width:58px;height:58px">
+              <svg viewBox="0 0 64 64" width="58" height="58">
+                <defs>
+                  <linearGradient id="sRingBig" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#7BBF5E"/>
+                    <stop offset=".55" stop-color="#009f45"/>
+                    <stop offset="1" stop-color="#208EB3"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="32" cy="32" r="26" fill="none" stroke="url(#sRingBig)" stroke-width="6"/>
+                <path d="M20 32a12 12 0 0 1 12-12" fill="none" stroke="#7BBF5E" stroke-width="3.5" stroke-linecap="round"/>
+                <circle cx="32" cy="32" r="4" fill="#009f45"/>
+              </svg>
+            </span>
+            <span class="brand-text" style="font-size:1.45rem;align-items:flex-start">Seeneen<em style="font-size:.75rem">Green Energy.</em></span>
+          </div>
+          <h2 class="conclusion-title">تواصل معنا</h2>
+          <p class="lead">لمناقشة الفرص الاستثمارية والتفاصيل الفنية</p>
+
+          <div class="contact-list">
+            <a href="https://wa.me/966599343529" target="_blank" rel="noopener" class="contact-row">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="var(--green)"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Zm-8 6h8a6 6 0 0 1 6 6v1H2v-1a6 6 0 0 1 6-6Z"/></svg>
+              <span><b>Dani Sinai</b></span>
+            </a>
+            <a href="https://wa.me/966599343529" target="_blank" rel="noopener" class="contact-row">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="#25D366"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.76.46 3.41 1.26 4.84L2 22l5.3-1.39A9.9 9.9 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2Zm5.2 14.22c-.22.61-1.28 1.17-1.77 1.22-.45.05-1 .07-1.62-.1a11.5 11.5 0 0 1-1.6-.6 11.7 11.7 0 0 1-4.52-4 5.1 5.1 0 0 1-1.08-2.75c0-1.32 1.04-1.97 1.4-2.24.2-.14.43-.18.58-.18h.5c.17 0 .4 0 .62.47.22.48.76 1.66.83 1.78.07.12.12.27.02.44-.1.17-.15.27-.3.42-.15.15-.3.33-.44.44-.15.12-.3.25-.13.5.17.24.77 1.27 1.65 2.05 1.14 1 2.1 1.32 2.37 1.47.27.15.43.12.58-.07.15-.2.67-.78.85-1.05.17-.27.35-.22.58-.13.22.1 1.43.68 1.68.8.25.12.42.17.48.27.07.1.07.6-.15 1.22Z"/></svg>
+              <span dir="ltr" style="font-weight:700">+966 599 343 529</span>
+            </a>
+            <a href="mailto:dsinai@calx.sa" class="contact-row">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="var(--blue-light)"><path d="M3 5h18v14H3Zm2 2v.5l7 5 7-5V7H5Zm14 2.2-7 5-7-5V17h14Z"/></svg>
+              <span>dsinai@calx.sa</span>
+            </a>
+          </div>
+
+          <div class="cta-stack">
+            <a href="mailto:dsinai@calx.sa" class="btn btn-primary block">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18v14H3Zm2 2v.5l7 5 7-5V7H5Zm14 2.2-7 5-7-5V17h14Z"/></svg>
+              أرسل بريد إلكتروني
+            </a>
+            <a href="https://wa.me/966599343529" target="_blank" rel="noopener" class="btn btn-whatsapp block">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.76.46 3.41 1.26 4.84L2 22l5.3-1.39A9.9 9.9 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2Z"/></svg>
+              تواصل عبر واتساب
+            </a>
+          </div>
+        </div>
+      </div>
+      <footer class="footer">
+        © 2026 Seeneen · Green Energy · جميع الحقوق محفوظة
+      </footer>
+    </section>
+
+  </main>
+
+  <!-- Floating Partnership & Investment Button -->
+  <button id="openOrder" class="fab" aria-label="طلب شراكة واستثمار">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 2 7v4c0 5.5 3.84 10.74 10 12 6.16-1.26 10-6.5 10-12V7l-10-5Zm0 4.2 6 3v2c0 4.21-2.84 8.16-6 9.27-3.16-1.11-6-5.06-6-9.27v-2l6-3ZM9 11l2 2 4-4 1.5 1.5L11 16l-3.5-3.5L9 11Z"/></svg>
+    <span>طلب شراكة واستثمار</span>
+  </button>
+
+  <!-- Modal -->
+  <div id="orderModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="orderTitle" hidden>
+    <div class="modal-card">
+      <button class="modal-close" aria-label="إغلاق">&times;</button>
+      <div class="modal-head">
+        <div class="modal-ico">🤝</div>
+        <h2 id="orderTitle">طلب شراكة واستثمار</h2>
+        <p class="muted">نقدّر اهتمامك — سيتم تحويل طلب الشراكة مباشرة عبر واتساب</p>
+      </div>
+      <form id="orderForm" class="form" novalidate>
+        <label class="f"><span>الاسم الكريم</span><input id="orderName" type="text" required placeholder="أدخل اسمك" /></label>
+        <label class="f"><span>اسم الجهة / الشركة</span><input id="orderCompany" type="text" placeholder="اختياري" /></label>
+        <label class="f"><span>رقم الجوال</span><input id="orderPhone" type="tel" required placeholder="05xxxxxxxx" /></label>
+        <div class="f">
+          <span>مجال الاهتمام</span>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" value="نفايات طبية"><span>نفايات طبية</span></label>
+            <label class="chip"><input type="checkbox" value="إطارات"><span>إطارات</span></label>
+            <label class="chip"><input type="checkbox" value="زيوت عطرية"><span>زيوت عطرية</span></label>
+            <label class="chip"><input type="checkbox" value="نوى التمر"><span>نوى التمر</span></label>
+            <label class="chip"><input type="checkbox" value="مسالخ"><span>مسالخ</span></label>
+            <label class="chip"><input type="checkbox" value="إلكترونية"><span>إلكترونية</span></label>
+            <label class="chip"><input type="checkbox" value="خشب"><span>خشب</span></label>
+            <label class="chip"><input type="checkbox" value="بلاستيك"><span>بلاستيك</span></label>
+            <label class="chip"><input type="checkbox" value="تفل زيتون"><span>تفل زيتون</span></label>
+            <label class="chip"><input type="checkbox" value="إنشائية"><span>إنشائية</span></label>
+            <label class="chip"><input type="checkbox" value="جلود"><span>جلود</span></label>
+            <label class="chip"><input type="checkbox" value="مواد غذائية"><span>مواد غذائية</span></label>
+          </div>
+        </div>
+        <label class="f"><span>تفاصيل الشراكة / الاستثمار</span><textarea id="orderNotes" rows="3" placeholder="حجم الاستثمار المتوقع، المنطقة الجغرافية، توقيت الشراكة..."></textarea></label>
+        <button type="submit" class="btn btn-primary block">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.76.46 3.41 1.26 4.84L2 22l5.3-1.39A9.9 9.9 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2Z"/></svg>
+          إرسال طلب الشراكة عبر واتساب
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
